@@ -30,10 +30,10 @@ h1 {font:normal clamp(1.7rem,3.2vw,2.45rem)/1.16 var(--serif);letter-spacing:-.0
 .figura {margin-top:clamp(1.4rem,5vh,3rem)}
 .cabecera{gap:.6rem 1rem;flex-wrap:wrap;justify-content:space-between}
 h2 {font-size:1.04rem;line-height:1.35}
-#alternar {display:flex;font-size:.88rem}
-#alternar button {padding:.37rem .82rem;border:1px solid #9aa8a6}
-#alternar button+button {border-left:0}
-#alternar [aria-pressed=true] {background:var(--tinta);color:white;border-color:var(--tinta)}
+.cabecera [role=group] {display:flex;font-size:.88rem}
+.cabecera [role=group] button {padding:.37rem .82rem;border:1px solid #9aa8a6}
+.cabecera [role=group] button+button {border-left:0}
+.cabecera [role=group] [aria-pressed=true] {background:var(--tinta);color:white;border-color:var(--tinta)}
 #grafico {width:100%;height:clamp(220px,35vh,395px)}
 #grafico svg {width:100%;height:100%;display:block;overflow:visible}
 svg text {font-family:Arial,sans-serif;fill:var(--tinta);font-variant-numeric:tabular-nums}
@@ -45,8 +45,8 @@ svg .otros,.otros {color:var(--otros);fill:var(--otros)}
 #prueba {display:flex;align-items:center;gap:.45rem;color:var(--tinta);cursor:pointer}
 #prueba input {accent-color:var(--pt);width:1rem;height:1rem;margin:0}
 nav .breve{display:none}
-nav {display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--linea)}
-nav button {display:flex;justify-content:center;gap:.48rem;align-items:baseline;color:var(--sec);font-size:.9rem;padding:.75rem 0;position:relative}
+nav {display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--linea)}
+nav button {display:flex;justify-content:center;gap:.36rem;align-items:baseline;color:var(--sec);font-size:.86rem;padding:.75rem 0;position:relative}
 nav [aria-current=step] {color:var(--pt);font-weight:bold}
 nav [aria-current=step]::after {position:absolute;content:"";bottom:-1px;left:0;right:0;height:3px;background:var(--pt)}
 .meses {display:grid;grid-template-columns:repeat(12,1fr);margin:-.2rem 0 .75rem 2.7rem}
@@ -72,43 +72,55 @@ th,td {padding:.48rem .6rem;border-bottom:1px solid var(--linea);text-align:righ
 th:first-child,td:first-child {text-align:left}
 th {border-top:1px solid var(--linea);background:var(--claro)}
 details {margin-top:1rem} summary {cursor:pointer} pre {white-space:pre-wrap;font-size:.72rem}
-.paso4 #grafico {height:clamp(180px,30vh,390px)}
-.paso5 #grafico {height:clamp(255px,38vh,465px)}
-.paso5 .figura {margin-top:1.5rem}
+.paso6 #grafico {height:clamp(180px,30vh,390px)}
+:is(.paso2,.paso7) #grafico {height:clamp(255px,38vh,465px)}
+:is(.paso1,.paso2,.paso7) .figura {margin-top:1.5rem}
 @media(min-width:901px) and (max-height:745px){
   .proyecto {padding:.78rem 0 .45rem}main{padding-block:1.1rem}
   .figura{margin-top:1.5rem}.pieFigura{margin-top:.8rem}
   nav button{padding:.65rem 0}
 }
+.paso1 #grafico {height:clamp(245px,38vh,450px)}
+.paso1 #nota {text-wrap:pretty}
+.pregunta {font-weight:bold;color:var(--pt)}
+@media(max-width:970px) {
+  nav .breve{display:block}nav .nombre{display:none}
+}
 @media(max-width:900px) {
   .pagina{width:91%}nav button{font-size:.86rem;gap:.35rem}
   .meses{margin-bottom:.55rem}#grafico{max-height:295px}
-  .paso5 #grafico{height:320px;max-height:none}
+  :is(.paso2,.paso7) #grafico{height:320px;max-height:none}
 }
 @media(max-width:720px){
   main{padding-block:1.25rem}
   .pagina{width:90%}.proyecto {gap:.22rem 1rem;font-size:.84rem}.proyecto strong{font-size:.94rem}
   .pieFigura{align-items:flex-start;font-size:.84rem}
   nav button {flex-direction:column;align-items:center;gap:.22rem;font-size:1rem;padding:.7rem 0}
-  nav .breve{display:block;font-size:.78rem}
+  nav .breve{display:block;font-size:clamp(.65rem,2.95vw,.78rem)}
   nav .nombre{display:none}
   .panel-top,article{padding:1rem}th,td{font-size:.78rem;padding:.38rem}
+}
+@media(max-width:780px){
+  .paso1 #grafico {height:clamp(310px,46vh,425px);max-height:none}
+  .paso1 #hoteles {font-size:.84rem}
 }
 @media(max-width:550px){
   .proyecto{column-gap:.7rem;font-size:.78rem;padding:.8rem 0 .4rem}
   .proyecto strong{font-size:.9rem}
   .proyecto p{font-size:.78rem}.proyecto p span{white-space:nowrap}
   #ambito{font-size:.93rem}h2{font-size:.96rem}
-  #grafico{height:215px}.paso4 #grafico{height:190px}
+  #grafico{height:215px}.paso6 #grafico{height:190px}
   .meses{margin-left:2.15rem}.meses button{font-size:.72rem;letter-spacing:-.02em}
   .lecturaMes{display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem}
   .lecturaMes>b{grid-row:span 2}
-  .paso5 .pieFigura{flex-direction:column-reverse}
+  .paso7 .pieFigura{flex-direction:column-reverse}
 }
 @media(max-width:374px){
+  .paso1 #grafico{height:clamp(282px,41vh,344px)}
   .proyecto p span {display:block}
   .proyecto .separador {display:none}
   .meses button{font-size:.65rem}
+  nav .breve {font-size:clamp(.61rem,2.9vw,.72rem)}
   .lecturaMes {font-size:.79rem}
   .proyecto{column-gap:.4rem;font-size:.71rem}.proyecto strong{font-size:.78rem}
 }
@@ -133,6 +145,10 @@ details {margin-top:1rem} summary {cursor:pointer} pre {white-space:pre-wrap;fon
   <section class="figura" aria-labelledby="medida">
     <div class="cabecera">
       <h2 id="medida"></h2>
+      <div id="hoteles" role="group" aria-label="Hotel" hidden>
+        <button id="algarve" data-hotel="Algarve">Algarve</button>
+        <button id="lisboa" data-hotel="Lisboa">Lisboa</button>
+      </div>
       <div id="alternar" role="group" aria-label="Reservas incluidas" hidden>
         <button id="todo" data-filtro="Todas">Todas</button>
         <button id="online" data-filtro="Online TA">Agencias online</button>
@@ -159,7 +175,8 @@ details {margin-top:1rem} summary {cursor:pointer} pre {white-space:pre-wrap;fon
   <p>Siguiendo el cuaderno del aula, se asignan cero niños a los cuatro registros sin ese dato. Los filtros de personas, noches y tarifa delimitan la muestra. Si solo se exige año y país conocido, se mantiene el cambio de orden en Lisboa.</p>
   <h3>Qué representa cada medida</h3>
   <p><em>Portugal</em> agrupa el código PRT y <em>Otros países</em> reúne los demás orígenes informados. El país registrado en <code>country</code> no acredita la nacionalidad ni la residencia del viajero.</p>
-  <p>La <strong>tasa de cancelación</strong> divide las reservas con estado final <code>Canceled</code> entre todas las de su grupo. Los casos <code>No-Show</code> entran solo en el denominador. La variable <code>is_canceled</code> reúne ambas situaciones. En el tercer gráfico se calcula otra proporción, la de reservas de agencias online dentro de cada origen.</p>
+  <p>En la primera pregunta calculo qué porcentaje de las reservas de cada mes y hotel tiene origen en Portugal. En la segunda repito el cálculo para el año completo y comparo todas las reservas con las que terminaron en una estancia (<code>Check-Out</code>). Cada estancia cuenta una vez, dure una noche o siete.</p>
+  <p>La <strong>tasa de cancelación</strong> divide las reservas con estado final <code>Canceled</code> entre todas las de su grupo. Los casos <code>No-Show</code> entran solo en el denominador. La variable <code>is_canceled</code> reúne ambas situaciones. En la vista «Reparto» el porcentaje indica qué parte de las reservas de cada origen llegó por agencias online.</p>
   <p>El segmento <code>Online TA</code> procede de <code>market_segment</code>. Es el más numeroso en los dos hoteles. Las reservas directas, incluso las que pudieran hacerse por internet, quedan fuera de ese segmento.</p>
   <h3>Qué cambia al repetir el cálculo</h3>
   <p>Las fechas con registros de ambos orígenes en agencias online suman 361 en Lisboa y 356 en el Algarve. Al limitar la comparación a esas fechas se mantiene el orden de las tasas. Las diferencias se calculan antes de redondear los porcentajes.</p>
@@ -190,7 +207,7 @@ THIS SOFTWARE.
 </script>
 <script>
 const datos =
-{"tasas":[{"hotel":"Lisboa","pais":"Portugal","n":13582,"canceladas":8497,"ausencias":256,"estancias":4829,"meses":12,"dias":366,"porcentaje":62.5607,"segmento":"Todas"},{"hotel":"Lisboa","pais":"Otros países","n":24000,"canceladas":6305,"ausencias":291,"estancias":17404,"meses":12,"dias":366,"porcentaje":26.2708,"segmento":"Todas"},{"hotel":"Lisboa","pais":"Portugal","n":2650,"canceladas":813,"ausencias":65,"estancias":1772,"meses":12,"dias":361,"porcentaje":30.6792,"segmento":"Online TA"},{"hotel":"Lisboa","pais":"Otros países","n":16947,"canceladas":6023,"ausencias":237,"estancias":10687,"meses":12,"dias":366,"porcentaje":35.5402,"segmento":"Online TA"},{"hotel":"Algarve","pais":"Portugal","n":8016,"canceladas":3492,"ausencias":85,"estancias":4439,"meses":12,"dias":366,"porcentaje":43.5629,"segmento":"Todas"},{"hotel":"Algarve","pais":"Otros países","n":9911,"canceladas":1281,"ausencias":19,"estancias":8611,"meses":12,"dias":366,"porcentaje":12.925,"segmento":"Todas"},{"hotel":"Algarve","pais":"Portugal","n":2959,"canceladas":1458,"ausencias":31,"estancias":1470,"meses":12,"dias":358,"porcentaje":49.2734,"segmento":"Online TA"},{"hotel":"Algarve","pais":"Otros países","n":4848,"canceladas":1177,"ausencias":18,"estancias":3653,"meses":12,"dias":364,"porcentaje":24.2781,"segmento":"Online TA"}],"meses":[{"hotel":"Lisboa","pais":"Portugal","n":613,"canceladas":294,"ausencias":12,"estancias":307,"meses":1,"dias":31,"porcentaje":47.9608,"segmento":"Todas","mes":1},{"hotel":"Lisboa","pais":"Otros países","n":714,"canceladas":100,"ausencias":27,"estancias":587,"meses":1,"dias":31,"porcentaje":14.0056,"segmento":"Todas","mes":1},{"hotel":"Lisboa","pais":"Portugal","n":144,"canceladas":43,"ausencias":3,"estancias":98,"meses":1,"dias":30,"porcentaje":29.8611,"segmento":"Online TA","mes":1},{"hotel":"Lisboa","pais":"Otros países","n":435,"canceladas":96,"ausencias":22,"estancias":317,"meses":1,"dias":31,"porcentaje":22.069,"segmento":"Online TA","mes":1},{"hotel":"Lisboa","pais":"Portugal","n":1103,"canceladas":557,"ausencias":77,"estancias":469,"meses":1,"dias":29,"porcentaje":50.4986,"segmento":"Todas","mes":2},{"hotel":"Lisboa","pais":"Otros países","n":1225,"canceladas":234,"ausencias":53,"estancias":938,"meses":1,"dias":29,"porcentaje":19.102,"segmento":"Todas","mes":2},{"hotel":"Lisboa","pais":"Portugal","n":198,"canceladas":40,"ausencias":14,"estancias":144,"meses":1,"dias":29,"porcentaje":20.202,"segmento":"Online TA","mes":2},{"hotel":"Lisboa","pais":"Otros países","n":821,"canceladas":228,"ausencias":37,"estancias":556,"meses":1,"dias":29,"porcentaje":27.771,"segmento":"Online TA","mes":2},{"hotel":"Lisboa","pais":"Portugal","n":1081,"canceladas":569,"ausencias":22,"estancias":490,"meses":1,"dias":31,"porcentaje":52.6364,"segmento":"Todas","mes":3},{"hotel":"Lisboa","pais":"Otros países","n":1921,"canceladas":481,"ausencias":30,"estancias":1410,"meses":1,"dias":31,"porcentaje":25.039,"segmento":"Todas","mes":3},{"hotel":"Lisboa","pais":"Portugal","n":233,"canceladas":70,"ausencias":4,"estancias":159,"meses":1,"dias":31,"porcentaje":30.0429,"segmento":"Online TA","mes":3},{"hotel":"Lisboa","pais":"Otros países","n":1366,"canceladas":473,"ausencias":21,"estancias":872,"meses":1,"dias":31,"porcentaje":34.6266,"segmento":"Online TA","mes":3},{"hotel":"Lisboa","pais":"Portugal","n":1389,"canceladas":870,"ausencias":18,"estancias":501,"meses":1,"dias":30,"porcentaje":62.635,"segmento":"Todas","mes":4},{"hotel":"Lisboa","pais":"Otros países","n":2129,"canceladas":615,"ausencias":29,"estancias":1485,"meses":1,"dias":30,"porcentaje":28.8868,"segmento":"Todas","mes":4},{"hotel":"Lisboa","pais":"Portugal","n":275,"canceladas":77,"ausencias":9,"estancias":189,"meses":1,"dias":30,"porcentaje":28,"segmento":"Online TA","mes":4},{"hotel":"Lisboa","pais":"Otros países","n":1635,"canceladas":560,"ausencias":28,"estancias":1047,"meses":1,"dias":30,"porcentaje":34.2508,"segmento":"Online TA","mes":4},{"hotel":"Lisboa","pais":"Portugal","n":1475,"canceladas":920,"ausencias":32,"estancias":523,"meses":1,"dias":31,"porcentaje":62.3729,"segmento":"Todas","mes":5},{"hotel":"Lisboa","pais":"Otros países","n":2132,"canceladas":464,"ausencias":18,"estancias":1650,"meses":1,"dias":31,"porcentaje":21.7636,"segmento":"Todas","mes":5},{"hotel":"Lisboa","pais":"Portugal","n":259,"canceladas":79,"ausencias":9,"estancias":171,"meses":1,"dias":31,"porcentaje":30.5019,"segmento":"Online TA","mes":5},{"hotel":"Lisboa","pais":"Otros países","n":1374,"canceladas":437,"ausencias":13,"estancias":924,"meses":1,"dias":31,"porcentaje":31.8049,"segmento":"Online TA","mes":5},{"hotel":"Lisboa","pais":"Portugal","n":1866,"canceladas":1232,"ausencias":12,"estancias":622,"meses":1,"dias":30,"porcentaje":66.0236,"segmento":"Todas","mes":6},{"hotel":"Lisboa","pais":"Otros países","n":2020,"canceladas":446,"ausencias":27,"estancias":1547,"meses":1,"dias":30,"porcentaje":22.0792,"segmento":"Todas","mes":6},{"hotel":"Lisboa","pais":"Portugal","n":310,"canceladas":67,"ausencias":4,"estancias":239,"meses":1,"dias":29,"porcentaje":21.6129,"segmento":"Online TA","mes":6},{"hotel":"Lisboa","pais":"Otros países","n":1248,"canceladas":426,"ausencias":23,"estancias":799,"meses":1,"dias":30,"porcentaje":34.1346,"segmento":"Online TA","mes":6},{"hotel":"Lisboa","pais":"Portugal","n":917,"canceladas":413,"ausencias":12,"estancias":492,"meses":1,"dias":31,"porcentaje":45.0382,"segmento":"Todas","mes":7},{"hotel":"Lisboa","pais":"Otros países","n":2168,"canceladas":589,"ausencias":21,"estancias":1558,"meses":1,"dias":31,"porcentaje":27.1679,"segmento":"Todas","mes":7},{"hotel":"Lisboa","pais":"Portugal","n":300,"canceladas":51,"ausencias":2,"estancias":247,"meses":1,"dias":31,"porcentaje":17,"segmento":"Online TA","mes":7},{"hotel":"Lisboa","pais":"Otros países","n":1625,"canceladas":572,"ausencias":20,"estancias":1033,"meses":1,"dias":31,"porcentaje":35.2,"segmento":"Online TA","mes":7},{"hotel":"Lisboa","pais":"Portugal","n":640,"canceladas":414,"ausencias":11,"estancias":215,"meses":1,"dias":31,"porcentaje":64.6875,"segmento":"Todas","mes":8},{"hotel":"Lisboa","pais":"Otros países","n":2706,"canceladas":797,"ausencias":22,"estancias":1887,"meses":1,"dias":31,"porcentaje":29.4531,"segmento":"Todas","mes":8},{"hotel":"Lisboa","pais":"Portugal","n":179,"canceladas":75,"ausencias":3,"estancias":101,"meses":1,"dias":31,"porcentaje":41.8994,"segmento":"Online TA","mes":8},{"hotel":"Lisboa","pais":"Otros países","n":2130,"canceladas":764,"ausencias":18,"estancias":1348,"meses":1,"dias":31,"porcentaje":35.8685,"segmento":"Online TA","mes":8},{"hotel":"Lisboa","pais":"Portugal","n":1324,"canceladas":928,"ausencias":10,"estancias":386,"meses":1,"dias":30,"porcentaje":70.0906,"segmento":"Todas","mes":9},{"hotel":"Lisboa","pais":"Otros países","n":2505,"canceladas":611,"ausencias":16,"estancias":1878,"meses":1,"dias":30,"porcentaje":24.3912,"segmento":"Todas","mes":9},{"hotel":"Lisboa","pais":"Portugal","n":203,"canceladas":70,"ausencias":1,"estancias":132,"meses":1,"dias":30,"porcentaje":34.4828,"segmento":"Online TA","mes":9},{"hotel":"Lisboa","pais":"Otros países","n":1634,"canceladas":588,"ausencias":11,"estancias":1035,"meses":1,"dias":30,"porcentaje":35.9853,"segmento":"Online TA","mes":9},{"hotel":"Lisboa","pais":"Portugal","n":1387,"canceladas":1113,"ausencias":21,"estancias":253,"meses":1,"dias":31,"porcentaje":80.2451,"segmento":"Todas","mes":10},{"hotel":"Lisboa","pais":"Otros países","n":2775,"canceladas":790,"ausencias":20,"estancias":1965,"meses":1,"dias":31,"porcentaje":28.4685,"segmento":"Todas","mes":10},{"hotel":"Lisboa","pais":"Portugal","n":151,"canceladas":81,"ausencias":4,"estancias":66,"meses":1,"dias":29,"porcentaje":53.6424,"segmento":"Online TA","mes":10},{"hotel":"Lisboa","pais":"Otros países","n":1918,"canceladas":762,"ausencias":18,"estancias":1138,"meses":1,"dias":31,"porcentaje":39.7289,"segmento":"Online TA","mes":10},{"hotel":"Lisboa","pais":"Portugal","n":1149,"canceladas":851,"ausencias":19,"estancias":279,"meses":1,"dias":30,"porcentaje":74.0644,"segmento":"Todas","mes":11},{"hotel":"Lisboa","pais":"Otros países","n":1910,"canceladas":471,"ausencias":15,"estancias":1424,"meses":1,"dias":30,"porcentaje":24.6597,"segmento":"Todas","mes":11},{"hotel":"Lisboa","pais":"Portugal","n":207,"canceladas":92,"ausencias":8,"estancias":107,"meses":1,"dias":29,"porcentaje":44.4444,"segmento":"Online TA","mes":11},{"hotel":"Lisboa","pais":"Otros países","n":1354,"canceladas":441,"ausencias":15,"estancias":898,"meses":1,"dias":30,"porcentaje":32.5702,"segmento":"Online TA","mes":11},{"hotel":"Lisboa","pais":"Portugal","n":638,"canceladas":336,"ausencias":10,"estancias":292,"meses":1,"dias":31,"porcentaje":52.6646,"segmento":"Todas","mes":12},{"hotel":"Lisboa","pais":"Otros países","n":1795,"canceladas":707,"ausencias":13,"estancias":1075,"meses":1,"dias":31,"porcentaje":39.3872,"segmento":"Todas","mes":12},{"hotel":"Lisboa","pais":"Portugal","n":191,"canceladas":68,"ausencias":4,"estancias":119,"meses":1,"dias":31,"porcentaje":35.6021,"segmento":"Online TA","mes":12},{"hotel":"Lisboa","pais":"Otros países","n":1407,"canceladas":676,"ausencias":11,"estancias":720,"meses":1,"dias":31,"porcentaje":48.0455,"segmento":"Online TA","mes":12}],"segmentos":[{"hotel":"Lisboa","pais":"Portugal","n":2650,"canceladas":813,"ausencias":65,"estancias":1772,"meses":12,"dias":361,"porcentaje":30.6792,"segmento":"Online TA","peso":19.5111},{"hotel":"Lisboa","pais":"Otros países","n":16947,"canceladas":6023,"ausencias":237,"estancias":10687,"meses":12,"dias":366,"porcentaje":35.5402,"segmento":"Online TA","peso":70.6125},{"hotel":"Lisboa","pais":"Portugal","n":4935,"canceladas":3761,"ausencias":118,"estancias":1056,"meses":12,"dias":309,"porcentaje":76.2107,"segmento":"Offline TA/TO","peso":36.3349},{"hotel":"Lisboa","pais":"Otros países","n":3959,"canceladas":14,"ausencias":1,"estancias":3944,"meses":12,"dias":362,"porcentaje":0.3536,"segmento":"Offline TA/TO","peso":16.4958},{"hotel":"Lisboa","pais":"Portugal","n":3787,"canceladas":3455,"ausencias":5,"estancias":327,"meses":12,"dias":148,"porcentaje":91.2332,"segmento":"Groups","peso":27.8825},{"hotel":"Lisboa","pais":"Otros países","n":866,"canceladas":38,"ausencias":0,"estancias":828,"meses":12,"dias":79,"porcentaje":4.388,"segmento":"Groups","peso":3.6083},{"hotel":"Lisboa","pais":"Portugal","n":884,"canceladas":190,"ausencias":35,"estancias":659,"meses":12,"dias":304,"porcentaje":21.4932,"segmento":"Direct","peso":6.5086},{"hotel":"Lisboa","pais":"Otros países","n":1785,"canceladas":223,"ausencias":53,"estancias":1509,"meses":12,"dias":352,"porcentaje":12.493,"segmento":"Direct","peso":7.4375},{"hotel":"Lisboa","pais":"Portugal","n":1252,"canceladas":261,"ausencias":25,"estancias":966,"meses":12,"dias":255,"porcentaje":20.8466,"segmento":"Corporate","peso":9.2181},{"hotel":"Lisboa","pais":"Otros países","n":367,"canceladas":2,"ausencias":0,"estancias":365,"meses":12,"dias":124,"porcentaje":0.545,"segmento":"Corporate","peso":1.5292},{"hotel":"Lisboa","pais":"Portugal","n":55,"canceladas":17,"ausencias":7,"estancias":31,"meses":9,"dias":39,"porcentaje":30.9091,"segmento":"Aviation","peso":0.4049},{"hotel":"Lisboa","pais":"Otros países","n":70,"canceladas":5,"ausencias":0,"estancias":65,"meses":8,"dias":39,"porcentaje":7.1429,"segmento":"Aviation","peso":0.2917},{"hotel":"Lisboa","pais":"Portugal","n":19,"canceladas":0,"ausencias":1,"estancias":18,"meses":6,"dias":14,"porcentaje":0,"segmento":"Complementary","peso":0.1399},{"hotel":"Lisboa","pais":"Otros países","n":6,"canceladas":0,"ausencias":0,"estancias":6,"meses":5,"dias":6,"porcentaje":0,"segmento":"Complementary","peso":0.025}],"sensibilidad":[{"regla":"Principal","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":13582,"dias":366,"numerador":8497,"porcentaje":62.5607},{"regla":"Principal","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":24000,"dias":366,"numerador":6305,"porcentaje":26.2708},{"regla":"Principal","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2650,"dias":361,"numerador":813,"porcentaje":30.6792},{"regla":"Principal","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":16947,"dias":366,"numerador":6023,"porcentaje":35.5402},{"regla":"Principal","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":8016,"dias":366,"numerador":3492,"porcentaje":43.5629},{"regla":"Principal","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":9911,"dias":366,"numerador":1281,"porcentaje":12.925},{"regla":"Principal","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":2959,"dias":358,"numerador":1458,"porcentaje":49.2734},{"regla":"Principal","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4848,"dias":364,"numerador":1177,"porcentaje":24.2781},{"regla":"Días comunes","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":13582,"dias":366,"numerador":8497,"porcentaje":62.5607},{"regla":"Días comunes","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":24000,"dias":366,"numerador":6305,"porcentaje":26.2708},{"regla":"Días comunes","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2650,"dias":361,"numerador":813,"porcentaje":30.6792},{"regla":"Días comunes","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":16830,"dias":361,"numerador":5988,"porcentaje":35.5793},{"regla":"Días comunes","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":8016,"dias":366,"numerador":3492,"porcentaje":43.5629},{"regla":"Días comunes","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":9911,"dias":366,"numerador":1281,"porcentaje":12.925},{"regla":"Días comunes","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":2956,"dias":356,"numerador":1456,"porcentaje":49.2558},{"regla":"Días comunes","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4752,"dias":356,"numerador":1136,"porcentaje":23.9057},{"regla":"Solo año y país","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":14031,"dias":366,"numerador":8539,"porcentaje":60.8581},{"regla":"Solo año y país","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":24104,"dias":366,"numerador":6309,"porcentaje":26.1741},{"regla":"Solo año y país","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2726,"dias":361,"numerador":816,"porcentaje":29.934},{"regla":"Solo año y país","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":16982,"dias":366,"numerador":6025,"porcentaje":35.4787},{"regla":"Solo año y país","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":8290,"dias":366,"numerador":3515,"porcentaje":42.4005},{"regla":"Solo año y país","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":10010,"dias":366,"numerador":1283,"porcentaje":12.8172},{"regla":"Solo año y país","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":3026,"dias":360,"numerador":1459,"porcentaje":48.2155},{"regla":"Solo año y país","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4884,"dias":365,"numerador":1177,"porcentaje":24.0991},{"regla":"Una por fila idéntica","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":5999,"dias":366,"numerador":1804,"porcentaje":30.0717},{"regla":"Una por fila idéntica","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":20251,"dias":366,"numerador":5478,"porcentaje":27.0505},{"regla":"Una por fila idéntica","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2447,"dias":361,"numerador":699,"porcentaje":28.5656},{"regla":"Una por fila idéntica","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":15313,"dias":366,"numerador":5251,"porcentaje":34.2911},{"regla":"Una por fila idéntica","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":6354,"dias":366,"numerador":2158,"porcentaje":33.9629},{"regla":"Una por fila idéntica","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":8664,"dias":366,"numerador":1113,"porcentaje":12.8463},{"regla":"Una por fila idéntica","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":2775,"dias":358,"numerador":1327,"porcentaje":47.8198},{"regla":"Una por fila idéntica","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4560,"dias":364,"numerador":1039,"porcentaje":22.7851},{"regla":"Sin depósito","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":7717,"dias":366,"numerador":2647,"porcentaje":34.3009},{"regla":"Sin depósito","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":23953,"dias":366,"numerador":6267,"porcentaje":26.1637},{"regla":"Sin depósito","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2627,"dias":360,"numerador":791,"porcentaje":30.1104},{"regla":"Sin depósito","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":16946,"dias":366,"numerador":6023,"porcentaje":35.5423},{"regla":"Sin depósito","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":7171,"dias":366,"numerador":2681,"porcentaje":37.3867},{"regla":"Sin depósito","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":9744,"dias":366,"numerador":1255,"porcentaje":12.8797},{"regla":"Sin depósito","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":2949,"dias":358,"numerador":1448,"porcentaje":49.1014},{"regla":"Sin depósito","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4848,"dias":364,"numerador":1177,"porcentaje":24.2781},{"regla":"Incluidas las ausencias","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":13582,"dias":366,"numerador":8753,"porcentaje":64.4456},{"regla":"Incluidas las ausencias","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":24000,"dias":366,"numerador":6596,"porcentaje":27.4833},{"regla":"Incluidas las ausencias","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2650,"dias":361,"numerador":878,"porcentaje":33.1321},{"regla":"Incluidas las ausencias","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":16947,"dias":366,"numerador":6260,"porcentaje":36.9387},{"regla":"Incluidas las ausencias","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":8016,"dias":366,"numerador":3577,"porcentaje":44.6233},{"regla":"Incluidas las ausencias","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":9911,"dias":366,"numerador":1300,"porcentaje":13.1167},{"regla":"Incluidas las ausencias","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":2959,"dias":358,"numerador":1489,"porcentaje":50.3211},{"regla":"Incluidas las ausencias","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4848,"dias":364,"numerador":1195,"porcentaje":24.6493}],"filtros":[{"paso":"Archivo original","excluidas":0,"quedan":119390,"en_2016":56707},{"paso":"Menos de 5 adultos","excluidas":16,"quedan":119374,"en_2016":56707},{"paso":"Menos de 5 niños y menos de 5 bebés","excluidas":3,"quedan":119371,"en_2016":56706},{"paso":"Tarifa diaria mayor que 0 y menor que 1.000 €","excluidas":1945,"quedan":117426,"en_2016":55787},{"paso":"Al menos una noche y una persona","excluidas":31,"quedan":117395,"en_2016":55767},{"paso":"País de origen informado","excluidas":467,"quedan":116928,"en_2016":55509},{"paso":"Llegada prevista en 2016","excluidas":61419,"quedan":55509,"en_2016":55509}]}
+{"calendario":[{"hotel":"Lisboa","mes":1,"portugal":613,"reservas":1327,"estancias_pt":307,"estancias":894},{"hotel":"Lisboa","mes":2,"portugal":1103,"reservas":2328,"estancias_pt":469,"estancias":1407},{"hotel":"Lisboa","mes":3,"portugal":1081,"reservas":3002,"estancias_pt":490,"estancias":1900},{"hotel":"Lisboa","mes":4,"portugal":1389,"reservas":3518,"estancias_pt":501,"estancias":1986},{"hotel":"Lisboa","mes":5,"portugal":1475,"reservas":3607,"estancias_pt":523,"estancias":2173},{"hotel":"Lisboa","mes":6,"portugal":1866,"reservas":3886,"estancias_pt":622,"estancias":2169},{"hotel":"Lisboa","mes":7,"portugal":917,"reservas":3085,"estancias_pt":492,"estancias":2050},{"hotel":"Lisboa","mes":8,"portugal":640,"reservas":3346,"estancias_pt":215,"estancias":2102},{"hotel":"Lisboa","mes":9,"portugal":1324,"reservas":3829,"estancias_pt":386,"estancias":2264},{"hotel":"Lisboa","mes":10,"portugal":1387,"reservas":4162,"estancias_pt":253,"estancias":2218},{"hotel":"Lisboa","mes":11,"portugal":1149,"reservas":3059,"estancias_pt":279,"estancias":1703},{"hotel":"Lisboa","mes":12,"portugal":638,"reservas":2433,"estancias_pt":292,"estancias":1367},{"hotel":"Algarve","mes":1,"portugal":490,"reservas":822,"estancias_pt":373,"estancias":705},{"hotel":"Algarve","mes":2,"portugal":949,"reservas":1459,"estancias_pt":548,"estancias":1054},{"hotel":"Algarve","mes":3,"portugal":932,"reservas":1701,"estancias_pt":586,"estancias":1338},{"hotel":"Algarve","mes":4,"portugal":881,"reservas":1804,"estancias_pt":437,"estancias":1286},{"hotel":"Algarve","mes":5,"portugal":713,"reservas":1746,"estancias_pt":293,"estancias":1273},{"hotel":"Algarve","mes":6,"portugal":517,"reservas":1329,"estancias_pt":208,"estancias":955},{"hotel":"Algarve","mes":7,"portugal":598,"reservas":1402,"estancias_pt":298,"estancias":954},{"hotel":"Algarve","mes":8,"portugal":739,"reservas":1661,"estancias_pt":423,"estancias":1085},{"hotel":"Algarve","mes":9,"portugal":523,"reservas":1500,"estancias_pt":211,"estancias":1047},{"hotel":"Algarve","mes":10,"portugal":572,"reservas":1916,"estancias_pt":286,"estancias":1358},{"hotel":"Algarve","mes":11,"portugal":496,"reservas":1284,"estancias_pt":346,"estancias":1011},{"hotel":"Algarve","mes":12,"portugal":606,"reservas":1303,"estancias_pt":430,"estancias":984}],"balance":[{"hotel":"Lisboa","portugal":13582,"reservas":37582,"estancias_pt":4829,"estancias":22233},{"hotel":"Algarve","portugal":8016,"reservas":17927,"estancias_pt":4439,"estancias":13050}],"tasas":[{"hotel":"Lisboa","pais":"Portugal","n":13582,"canceladas":8497,"ausencias":256,"estancias":4829,"meses":12,"dias":366,"porcentaje":62.5607,"segmento":"Todas"},{"hotel":"Lisboa","pais":"Otros países","n":24000,"canceladas":6305,"ausencias":291,"estancias":17404,"meses":12,"dias":366,"porcentaje":26.2708,"segmento":"Todas"},{"hotel":"Lisboa","pais":"Portugal","n":2650,"canceladas":813,"ausencias":65,"estancias":1772,"meses":12,"dias":361,"porcentaje":30.6792,"segmento":"Online TA"},{"hotel":"Lisboa","pais":"Otros países","n":16947,"canceladas":6023,"ausencias":237,"estancias":10687,"meses":12,"dias":366,"porcentaje":35.5402,"segmento":"Online TA"},{"hotel":"Algarve","pais":"Portugal","n":8016,"canceladas":3492,"ausencias":85,"estancias":4439,"meses":12,"dias":366,"porcentaje":43.5629,"segmento":"Todas"},{"hotel":"Algarve","pais":"Otros países","n":9911,"canceladas":1281,"ausencias":19,"estancias":8611,"meses":12,"dias":366,"porcentaje":12.925,"segmento":"Todas"},{"hotel":"Algarve","pais":"Portugal","n":2959,"canceladas":1458,"ausencias":31,"estancias":1470,"meses":12,"dias":358,"porcentaje":49.2734,"segmento":"Online TA"},{"hotel":"Algarve","pais":"Otros países","n":4848,"canceladas":1177,"ausencias":18,"estancias":3653,"meses":12,"dias":364,"porcentaje":24.2781,"segmento":"Online TA"}],"meses":[{"hotel":"Lisboa","pais":"Portugal","n":613,"canceladas":294,"ausencias":12,"estancias":307,"meses":1,"dias":31,"porcentaje":47.9608,"segmento":"Todas","mes":1},{"hotel":"Lisboa","pais":"Otros países","n":714,"canceladas":100,"ausencias":27,"estancias":587,"meses":1,"dias":31,"porcentaje":14.0056,"segmento":"Todas","mes":1},{"hotel":"Lisboa","pais":"Portugal","n":144,"canceladas":43,"ausencias":3,"estancias":98,"meses":1,"dias":30,"porcentaje":29.8611,"segmento":"Online TA","mes":1},{"hotel":"Lisboa","pais":"Otros países","n":435,"canceladas":96,"ausencias":22,"estancias":317,"meses":1,"dias":31,"porcentaje":22.069,"segmento":"Online TA","mes":1},{"hotel":"Lisboa","pais":"Portugal","n":1103,"canceladas":557,"ausencias":77,"estancias":469,"meses":1,"dias":29,"porcentaje":50.4986,"segmento":"Todas","mes":2},{"hotel":"Lisboa","pais":"Otros países","n":1225,"canceladas":234,"ausencias":53,"estancias":938,"meses":1,"dias":29,"porcentaje":19.102,"segmento":"Todas","mes":2},{"hotel":"Lisboa","pais":"Portugal","n":198,"canceladas":40,"ausencias":14,"estancias":144,"meses":1,"dias":29,"porcentaje":20.202,"segmento":"Online TA","mes":2},{"hotel":"Lisboa","pais":"Otros países","n":821,"canceladas":228,"ausencias":37,"estancias":556,"meses":1,"dias":29,"porcentaje":27.771,"segmento":"Online TA","mes":2},{"hotel":"Lisboa","pais":"Portugal","n":1081,"canceladas":569,"ausencias":22,"estancias":490,"meses":1,"dias":31,"porcentaje":52.6364,"segmento":"Todas","mes":3},{"hotel":"Lisboa","pais":"Otros países","n":1921,"canceladas":481,"ausencias":30,"estancias":1410,"meses":1,"dias":31,"porcentaje":25.039,"segmento":"Todas","mes":3},{"hotel":"Lisboa","pais":"Portugal","n":233,"canceladas":70,"ausencias":4,"estancias":159,"meses":1,"dias":31,"porcentaje":30.0429,"segmento":"Online TA","mes":3},{"hotel":"Lisboa","pais":"Otros países","n":1366,"canceladas":473,"ausencias":21,"estancias":872,"meses":1,"dias":31,"porcentaje":34.6266,"segmento":"Online TA","mes":3},{"hotel":"Lisboa","pais":"Portugal","n":1389,"canceladas":870,"ausencias":18,"estancias":501,"meses":1,"dias":30,"porcentaje":62.635,"segmento":"Todas","mes":4},{"hotel":"Lisboa","pais":"Otros países","n":2129,"canceladas":615,"ausencias":29,"estancias":1485,"meses":1,"dias":30,"porcentaje":28.8868,"segmento":"Todas","mes":4},{"hotel":"Lisboa","pais":"Portugal","n":275,"canceladas":77,"ausencias":9,"estancias":189,"meses":1,"dias":30,"porcentaje":28,"segmento":"Online TA","mes":4},{"hotel":"Lisboa","pais":"Otros países","n":1635,"canceladas":560,"ausencias":28,"estancias":1047,"meses":1,"dias":30,"porcentaje":34.2508,"segmento":"Online TA","mes":4},{"hotel":"Lisboa","pais":"Portugal","n":1475,"canceladas":920,"ausencias":32,"estancias":523,"meses":1,"dias":31,"porcentaje":62.3729,"segmento":"Todas","mes":5},{"hotel":"Lisboa","pais":"Otros países","n":2132,"canceladas":464,"ausencias":18,"estancias":1650,"meses":1,"dias":31,"porcentaje":21.7636,"segmento":"Todas","mes":5},{"hotel":"Lisboa","pais":"Portugal","n":259,"canceladas":79,"ausencias":9,"estancias":171,"meses":1,"dias":31,"porcentaje":30.5019,"segmento":"Online TA","mes":5},{"hotel":"Lisboa","pais":"Otros países","n":1374,"canceladas":437,"ausencias":13,"estancias":924,"meses":1,"dias":31,"porcentaje":31.8049,"segmento":"Online TA","mes":5},{"hotel":"Lisboa","pais":"Portugal","n":1866,"canceladas":1232,"ausencias":12,"estancias":622,"meses":1,"dias":30,"porcentaje":66.0236,"segmento":"Todas","mes":6},{"hotel":"Lisboa","pais":"Otros países","n":2020,"canceladas":446,"ausencias":27,"estancias":1547,"meses":1,"dias":30,"porcentaje":22.0792,"segmento":"Todas","mes":6},{"hotel":"Lisboa","pais":"Portugal","n":310,"canceladas":67,"ausencias":4,"estancias":239,"meses":1,"dias":29,"porcentaje":21.6129,"segmento":"Online TA","mes":6},{"hotel":"Lisboa","pais":"Otros países","n":1248,"canceladas":426,"ausencias":23,"estancias":799,"meses":1,"dias":30,"porcentaje":34.1346,"segmento":"Online TA","mes":6},{"hotel":"Lisboa","pais":"Portugal","n":917,"canceladas":413,"ausencias":12,"estancias":492,"meses":1,"dias":31,"porcentaje":45.0382,"segmento":"Todas","mes":7},{"hotel":"Lisboa","pais":"Otros países","n":2168,"canceladas":589,"ausencias":21,"estancias":1558,"meses":1,"dias":31,"porcentaje":27.1679,"segmento":"Todas","mes":7},{"hotel":"Lisboa","pais":"Portugal","n":300,"canceladas":51,"ausencias":2,"estancias":247,"meses":1,"dias":31,"porcentaje":17,"segmento":"Online TA","mes":7},{"hotel":"Lisboa","pais":"Otros países","n":1625,"canceladas":572,"ausencias":20,"estancias":1033,"meses":1,"dias":31,"porcentaje":35.2,"segmento":"Online TA","mes":7},{"hotel":"Lisboa","pais":"Portugal","n":640,"canceladas":414,"ausencias":11,"estancias":215,"meses":1,"dias":31,"porcentaje":64.6875,"segmento":"Todas","mes":8},{"hotel":"Lisboa","pais":"Otros países","n":2706,"canceladas":797,"ausencias":22,"estancias":1887,"meses":1,"dias":31,"porcentaje":29.4531,"segmento":"Todas","mes":8},{"hotel":"Lisboa","pais":"Portugal","n":179,"canceladas":75,"ausencias":3,"estancias":101,"meses":1,"dias":31,"porcentaje":41.8994,"segmento":"Online TA","mes":8},{"hotel":"Lisboa","pais":"Otros países","n":2130,"canceladas":764,"ausencias":18,"estancias":1348,"meses":1,"dias":31,"porcentaje":35.8685,"segmento":"Online TA","mes":8},{"hotel":"Lisboa","pais":"Portugal","n":1324,"canceladas":928,"ausencias":10,"estancias":386,"meses":1,"dias":30,"porcentaje":70.0906,"segmento":"Todas","mes":9},{"hotel":"Lisboa","pais":"Otros países","n":2505,"canceladas":611,"ausencias":16,"estancias":1878,"meses":1,"dias":30,"porcentaje":24.3912,"segmento":"Todas","mes":9},{"hotel":"Lisboa","pais":"Portugal","n":203,"canceladas":70,"ausencias":1,"estancias":132,"meses":1,"dias":30,"porcentaje":34.4828,"segmento":"Online TA","mes":9},{"hotel":"Lisboa","pais":"Otros países","n":1634,"canceladas":588,"ausencias":11,"estancias":1035,"meses":1,"dias":30,"porcentaje":35.9853,"segmento":"Online TA","mes":9},{"hotel":"Lisboa","pais":"Portugal","n":1387,"canceladas":1113,"ausencias":21,"estancias":253,"meses":1,"dias":31,"porcentaje":80.2451,"segmento":"Todas","mes":10},{"hotel":"Lisboa","pais":"Otros países","n":2775,"canceladas":790,"ausencias":20,"estancias":1965,"meses":1,"dias":31,"porcentaje":28.4685,"segmento":"Todas","mes":10},{"hotel":"Lisboa","pais":"Portugal","n":151,"canceladas":81,"ausencias":4,"estancias":66,"meses":1,"dias":29,"porcentaje":53.6424,"segmento":"Online TA","mes":10},{"hotel":"Lisboa","pais":"Otros países","n":1918,"canceladas":762,"ausencias":18,"estancias":1138,"meses":1,"dias":31,"porcentaje":39.7289,"segmento":"Online TA","mes":10},{"hotel":"Lisboa","pais":"Portugal","n":1149,"canceladas":851,"ausencias":19,"estancias":279,"meses":1,"dias":30,"porcentaje":74.0644,"segmento":"Todas","mes":11},{"hotel":"Lisboa","pais":"Otros países","n":1910,"canceladas":471,"ausencias":15,"estancias":1424,"meses":1,"dias":30,"porcentaje":24.6597,"segmento":"Todas","mes":11},{"hotel":"Lisboa","pais":"Portugal","n":207,"canceladas":92,"ausencias":8,"estancias":107,"meses":1,"dias":29,"porcentaje":44.4444,"segmento":"Online TA","mes":11},{"hotel":"Lisboa","pais":"Otros países","n":1354,"canceladas":441,"ausencias":15,"estancias":898,"meses":1,"dias":30,"porcentaje":32.5702,"segmento":"Online TA","mes":11},{"hotel":"Lisboa","pais":"Portugal","n":638,"canceladas":336,"ausencias":10,"estancias":292,"meses":1,"dias":31,"porcentaje":52.6646,"segmento":"Todas","mes":12},{"hotel":"Lisboa","pais":"Otros países","n":1795,"canceladas":707,"ausencias":13,"estancias":1075,"meses":1,"dias":31,"porcentaje":39.3872,"segmento":"Todas","mes":12},{"hotel":"Lisboa","pais":"Portugal","n":191,"canceladas":68,"ausencias":4,"estancias":119,"meses":1,"dias":31,"porcentaje":35.6021,"segmento":"Online TA","mes":12},{"hotel":"Lisboa","pais":"Otros países","n":1407,"canceladas":676,"ausencias":11,"estancias":720,"meses":1,"dias":31,"porcentaje":48.0455,"segmento":"Online TA","mes":12}],"segmentos":[{"hotel":"Lisboa","pais":"Portugal","n":2650,"canceladas":813,"ausencias":65,"estancias":1772,"meses":12,"dias":361,"porcentaje":30.6792,"segmento":"Online TA","peso":19.5111},{"hotel":"Lisboa","pais":"Otros países","n":16947,"canceladas":6023,"ausencias":237,"estancias":10687,"meses":12,"dias":366,"porcentaje":35.5402,"segmento":"Online TA","peso":70.6125},{"hotel":"Lisboa","pais":"Portugal","n":4935,"canceladas":3761,"ausencias":118,"estancias":1056,"meses":12,"dias":309,"porcentaje":76.2107,"segmento":"Offline TA/TO","peso":36.3349},{"hotel":"Lisboa","pais":"Otros países","n":3959,"canceladas":14,"ausencias":1,"estancias":3944,"meses":12,"dias":362,"porcentaje":0.3536,"segmento":"Offline TA/TO","peso":16.4958},{"hotel":"Lisboa","pais":"Portugal","n":3787,"canceladas":3455,"ausencias":5,"estancias":327,"meses":12,"dias":148,"porcentaje":91.2332,"segmento":"Groups","peso":27.8825},{"hotel":"Lisboa","pais":"Otros países","n":866,"canceladas":38,"ausencias":0,"estancias":828,"meses":12,"dias":79,"porcentaje":4.388,"segmento":"Groups","peso":3.6083},{"hotel":"Lisboa","pais":"Portugal","n":884,"canceladas":190,"ausencias":35,"estancias":659,"meses":12,"dias":304,"porcentaje":21.4932,"segmento":"Direct","peso":6.5086},{"hotel":"Lisboa","pais":"Otros países","n":1785,"canceladas":223,"ausencias":53,"estancias":1509,"meses":12,"dias":352,"porcentaje":12.493,"segmento":"Direct","peso":7.4375},{"hotel":"Lisboa","pais":"Portugal","n":1252,"canceladas":261,"ausencias":25,"estancias":966,"meses":12,"dias":255,"porcentaje":20.8466,"segmento":"Corporate","peso":9.2181},{"hotel":"Lisboa","pais":"Otros países","n":367,"canceladas":2,"ausencias":0,"estancias":365,"meses":12,"dias":124,"porcentaje":0.545,"segmento":"Corporate","peso":1.5292},{"hotel":"Lisboa","pais":"Portugal","n":55,"canceladas":17,"ausencias":7,"estancias":31,"meses":9,"dias":39,"porcentaje":30.9091,"segmento":"Aviation","peso":0.4049},{"hotel":"Lisboa","pais":"Otros países","n":70,"canceladas":5,"ausencias":0,"estancias":65,"meses":8,"dias":39,"porcentaje":7.1429,"segmento":"Aviation","peso":0.2917},{"hotel":"Lisboa","pais":"Portugal","n":19,"canceladas":0,"ausencias":1,"estancias":18,"meses":6,"dias":14,"porcentaje":0,"segmento":"Complementary","peso":0.1399},{"hotel":"Lisboa","pais":"Otros países","n":6,"canceladas":0,"ausencias":0,"estancias":6,"meses":5,"dias":6,"porcentaje":0,"segmento":"Complementary","peso":0.025}],"sensibilidad":[{"regla":"Principal","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":13582,"dias":366,"numerador":8497,"porcentaje":62.5607},{"regla":"Principal","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":24000,"dias":366,"numerador":6305,"porcentaje":26.2708},{"regla":"Principal","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2650,"dias":361,"numerador":813,"porcentaje":30.6792},{"regla":"Principal","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":16947,"dias":366,"numerador":6023,"porcentaje":35.5402},{"regla":"Principal","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":8016,"dias":366,"numerador":3492,"porcentaje":43.5629},{"regla":"Principal","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":9911,"dias":366,"numerador":1281,"porcentaje":12.925},{"regla":"Principal","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":2959,"dias":358,"numerador":1458,"porcentaje":49.2734},{"regla":"Principal","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4848,"dias":364,"numerador":1177,"porcentaje":24.2781},{"regla":"Días comunes","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":13582,"dias":366,"numerador":8497,"porcentaje":62.5607},{"regla":"Días comunes","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":24000,"dias":366,"numerador":6305,"porcentaje":26.2708},{"regla":"Días comunes","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2650,"dias":361,"numerador":813,"porcentaje":30.6792},{"regla":"Días comunes","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":16830,"dias":361,"numerador":5988,"porcentaje":35.5793},{"regla":"Días comunes","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":8016,"dias":366,"numerador":3492,"porcentaje":43.5629},{"regla":"Días comunes","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":9911,"dias":366,"numerador":1281,"porcentaje":12.925},{"regla":"Días comunes","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":2956,"dias":356,"numerador":1456,"porcentaje":49.2558},{"regla":"Días comunes","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4752,"dias":356,"numerador":1136,"porcentaje":23.9057},{"regla":"Solo año y país","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":14031,"dias":366,"numerador":8539,"porcentaje":60.8581},{"regla":"Solo año y país","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":24104,"dias":366,"numerador":6309,"porcentaje":26.1741},{"regla":"Solo año y país","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2726,"dias":361,"numerador":816,"porcentaje":29.934},{"regla":"Solo año y país","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":16982,"dias":366,"numerador":6025,"porcentaje":35.4787},{"regla":"Solo año y país","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":8290,"dias":366,"numerador":3515,"porcentaje":42.4005},{"regla":"Solo año y país","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":10010,"dias":366,"numerador":1283,"porcentaje":12.8172},{"regla":"Solo año y país","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":3026,"dias":360,"numerador":1459,"porcentaje":48.2155},{"regla":"Solo año y país","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4884,"dias":365,"numerador":1177,"porcentaje":24.0991},{"regla":"Una por fila idéntica","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":5999,"dias":366,"numerador":1804,"porcentaje":30.0717},{"regla":"Una por fila idéntica","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":20251,"dias":366,"numerador":5478,"porcentaje":27.0505},{"regla":"Una por fila idéntica","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2447,"dias":361,"numerador":699,"porcentaje":28.5656},{"regla":"Una por fila idéntica","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":15313,"dias":366,"numerador":5251,"porcentaje":34.2911},{"regla":"Una por fila idéntica","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":6354,"dias":366,"numerador":2158,"porcentaje":33.9629},{"regla":"Una por fila idéntica","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":8664,"dias":366,"numerador":1113,"porcentaje":12.8463},{"regla":"Una por fila idéntica","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":2775,"dias":358,"numerador":1327,"porcentaje":47.8198},{"regla":"Una por fila idéntica","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4560,"dias":364,"numerador":1039,"porcentaje":22.7851},{"regla":"Sin depósito","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":7717,"dias":366,"numerador":2647,"porcentaje":34.3009},{"regla":"Sin depósito","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":23953,"dias":366,"numerador":6267,"porcentaje":26.1637},{"regla":"Sin depósito","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2627,"dias":360,"numerador":791,"porcentaje":30.1104},{"regla":"Sin depósito","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":16946,"dias":366,"numerador":6023,"porcentaje":35.5423},{"regla":"Sin depósito","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":7171,"dias":366,"numerador":2681,"porcentaje":37.3867},{"regla":"Sin depósito","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":9744,"dias":366,"numerador":1255,"porcentaje":12.8797},{"regla":"Sin depósito","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":2949,"dias":358,"numerador":1448,"porcentaje":49.1014},{"regla":"Sin depósito","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4848,"dias":364,"numerador":1177,"porcentaje":24.2781},{"regla":"Incluidas las ausencias","hotel":"Lisboa","segmento":"Todas","pais":"Portugal","n":13582,"dias":366,"numerador":8753,"porcentaje":64.4456},{"regla":"Incluidas las ausencias","hotel":"Lisboa","segmento":"Todas","pais":"Otros países","n":24000,"dias":366,"numerador":6596,"porcentaje":27.4833},{"regla":"Incluidas las ausencias","hotel":"Lisboa","segmento":"Online TA","pais":"Portugal","n":2650,"dias":361,"numerador":878,"porcentaje":33.1321},{"regla":"Incluidas las ausencias","hotel":"Lisboa","segmento":"Online TA","pais":"Otros países","n":16947,"dias":366,"numerador":6260,"porcentaje":36.9387},{"regla":"Incluidas las ausencias","hotel":"Algarve","segmento":"Todas","pais":"Portugal","n":8016,"dias":366,"numerador":3577,"porcentaje":44.6233},{"regla":"Incluidas las ausencias","hotel":"Algarve","segmento":"Todas","pais":"Otros países","n":9911,"dias":366,"numerador":1300,"porcentaje":13.1167},{"regla":"Incluidas las ausencias","hotel":"Algarve","segmento":"Online TA","pais":"Portugal","n":2959,"dias":358,"numerador":1489,"porcentaje":50.3211},{"regla":"Incluidas las ausencias","hotel":"Algarve","segmento":"Online TA","pais":"Otros países","n":4848,"dias":364,"numerador":1195,"porcentaje":24.6493}],"filtros":[{"paso":"Archivo original","excluidas":0,"quedan":119390,"en_2016":56707},{"paso":"Menos de 5 adultos","excluidas":16,"quedan":119374,"en_2016":56707},{"paso":"Menos de 5 niños y menos de 5 bebés","excluidas":3,"quedan":119371,"en_2016":56706},{"paso":"Tarifa diaria mayor que 0 y menor que 1.000 €","excluidas":1945,"quedan":117426,"en_2016":55787},{"paso":"Al menos una noche y una persona","excluidas":31,"quedan":117395,"en_2016":55767},{"paso":"País de origen informado","excluidas":467,"quedan":116928,"en_2016":55509},{"paso":"Llegada prevista en 2016","excluidas":61419,"quedan":55509,"en_2016":55509}]}
 ;
 "use strict";
 const id = n => document.getElementById(n);
@@ -201,11 +218,13 @@ const cuenta = d => d.canceladas ?? d.numerador;
 const tasa = d => 100 * cuenta(d) / d.n;
 const clase = d => d.pais === "Portugal" ? "pt" : "otros";
 const meses = "Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre".split(" ");
-const pasos = ["Lisboa","Agencias online","Reparto por origen","Mes a mes","Los dos hoteles"];
-const breves = ["Lisboa","Online","Reparto","Meses","Hoteles"];
+const pasos = ["Temporada","Estancias","Cancelaciones","Agencias online","Reparto","Mes a mes","Dos hoteles"];
+const breves = ["Origen","Estancias","Tasas","Online","Reparto","Meses","Hoteles"];
 const titulos = [
-  "¿Qué reservas se cancelan más?",
-  "Portugal pasa a tener la tasa más baja",
+  "¿En qué meses pesa más Portugal en las reservas?",
+  "¿Cambia el reparto al contar solo las estancias completadas?",
+  "¿Cambia la tasa de cancelación según el origen y el segmento?",
+  "En las agencias online se invierte el orden",
   "Una de cada cinco frente a siete de cada diez",
   "La tasa de Portugal es menor en ocho de los doce meses",
   "En el Algarve, la tasa de Portugal sigue por encima"
@@ -217,20 +236,32 @@ const mensual = datos.meses.filter(d => d.segmento===agencias);
 const tituloTasa = "Porcentaje de reservas canceladas";
 const segmento = s => s===agencias ? "Agencias online" : "Todas las reservas";
 const movimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
-let paso = 0, filtro = agencias, mes = 7, unicas = false;
+let paso = 1, filtro = agencias, mes = 7, unicas = false, hotel = "Algarve";
+const balance = ["Lisboa","Algarve"].flatMap(h=>{
+  const d=datos.balance.find(r=>r.hotel===h);
+  return [
+    {hotel:h, pais:"Portugal", seleccion:"Todas las reservas", numerador:d.portugal, n:d.reservas},
+    {hotel:h, pais:"Portugal", seleccion:"Estancias completadas", numerador:d.estancias_pt, n:d.estancias}
+  ];
+});
 function serie() {
-  if (paso===0) return todas;
-  if (paso===1) return online;
-  if (paso===2) return online.map((d,i)=>({pais:d.pais,canceladas:d.n,n:todas[i].n}));
-  if (paso===3) return mensual;
-  return datos.sensibilidad.filter(d => d.regla===(unicas ? "Una por fila idéntica":"Principal") && d.segmento===filtro);
+  switch(paso) {
+    case 1: return datos.calendario.filter(d=>d.hotel===hotel)
+      .map(d=>({mes:d.mes, pais:"Portugal", numerador:d.portugal, n:d.reservas}));
+    case 2: return balance;
+    case 3: return todas;
+    case 4: return online;
+    case 5: return online.map((d,i)=>({pais:d.pais,numerador:d.n,n:todas[i].n}));
+    case 6: return mensual;
+    case 7: return datos.sensibilidad.filter(d => d.regla===(unicas ? "Una por fila idéntica":"Principal") && d.segmento===filtro);
+  }
 }
 function final() {
   const todasElegidas = filtro===normal;
   const filas = serie();
   const titulo = todasElegidas
     ? (unicas ? "En Lisboa, la diferencia baja de 36,3 a 3 puntos" : "La tasa de Portugal es mayor en los dos hoteles")
-    : (unicas ? "El orden se invierte solo en Lisboa" : titulos[4]);
+    : (unicas ? "El orden se invierte solo en Lisboa" : titulos[6]);
   id("titulo").textContent = titulo;
   document.querySelectorAll("[data-filtro]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filtro===filtro));
   const recuento = nf(d3.sum(filas,d=>d.n));
@@ -239,34 +270,59 @@ function final() {
     : recuento+" reservas · "+(todasElegidas ? "Ambos orígenes figuran en los 366 días en cada hotel." :
         "Ambos orígenes coinciden 361 días en Lisboa y 356 en el Algarve.");
 }
+function contexto(texto) {
+  id("ambito").replaceChildren();
+  if(paso<=3) {
+    const orden=document.createElement("span");
+    orden.className="pregunta";
+    orden.textContent="Pregunta "+paso+" de 3";
+    id("ambito").append(orden," · ");
+  }
+  id("ambito").append(texto);
+}
+function temporada() {
+  const filas=serie();
+  document.querySelectorAll("[data-hotel]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.hotel===hotel));
+  contexto((hotel==="Algarve"?"Hotel del Algarve":"Hotel de Lisboa")+" · Llegadas previstas en 2016");
+  id("nota").textContent=nf(d3.sum(filas,d=>d.n))+" reservas en el año. Los recuentos muestran las de Portugal sobre el total de cada mes.";
+}
 function mostrar(n) {
   const previo = paso;
-  paso = Math.max(0, Math.min(4,n));
-  mes = 7; filtro=agencias; unicas=false;
+  paso = Math.max(1, Math.min(pasos.length,n));
+  mes = 7; filtro=agencias; unicas=false; hotel="Algarve";
   id("unicas").checked=false;
-  document.querySelector("main").className = "paso"+(paso+1);
+  document.querySelector("main").className = "paso"+paso;
   document.querySelectorAll("#capitulos button").forEach((b,i)=>{
-    if (i===paso) b.setAttribute("aria-current","step");
+    if (i+1===paso) b.setAttribute("aria-current","step");
     else b.removeAttribute("aria-current");
   });
-  id("alternar").hidden = id("prueba").hidden = paso!==4;
-  id("titulo").textContent = titulos[paso];
-  id("ambito").textContent = (paso===4 ? "Lisboa y Algarve" : "Hotel de Lisboa")+" · Llegadas previstas en 2016"+
-    (paso===4 ? "" : " · "+segmento([1,3].includes(paso) ? agencias : normal));
-  id("medida").textContent = paso===2 ? "Porcentaje de reservas de agencias online" : tituloTasa;
+  id("hoteles").hidden = paso!==1;
+  id("alternar").hidden = id("prueba").hidden = paso!==7;
+  id("titulo").textContent = titulos[paso-1];
+  if(paso>1) contexto(([2,7].includes(paso) ? "Lisboa y Algarve" : "Hotel de Lisboa")+" · Llegadas previstas en 2016"+
+    ([2,7].includes(paso) ? "" : " · "+segmento([4,6].includes(paso) ? agencias : normal)));
+  id("medida").textContent = paso===1 ? "Porcentaje de reservas con origen en Portugal"
+    : paso===2 ? "Porcentaje con origen en Portugal"
+    : paso===5 ? "Porcentaje de reservas de agencias online" : tituloTasa;
   const filas = serie(), total = d3.sum(filas,d=>d.n);
   id("detalle").replaceChildren();
   switch(paso) {
-    case 0:
-      id("nota").textContent = nf(total)+" reservas · 366 días con registros de ambos orígenes.";
-      break;
     case 1:
-      id("nota").textContent = nf(total)+" reservas · "+filas[0].dias+" días con registros de ambos orígenes.";
+      temporada();
       break;
     case 2:
+      id("nota").textContent = "Cada estancia completada cuenta una vez, dure una noche o siete.";
+      break;
+    case 3:
+      id("nota").textContent = nf(total)+" reservas · 366 días con registros de ambos orígenes.";
+      break;
+    case 4:
+      id("nota").textContent = nf(total)+" reservas · "+filas[0].dias+" días con registros de ambos orígenes.";
+      break;
+    case 5:
       id("nota").textContent = nf(total)+" reservas · Ambos orígenes cubren los doce meses.";
       break;
-    case 3: {
+    case 6: {
       const filaMeses = d3.select("#detalle").append("div").attr("class","meses").attr("role","group").attr("aria-label","Mes de llegada");
       filaMeses.selectAll("button").data(meses).join("button").text(d=>d.slice(0,3)).attr("aria-label",d=>d)
         .on("click",(_,m)=>elegirMes(meses.indexOf(m)+1));
@@ -274,10 +330,10 @@ function mostrar(n) {
       id("nota").textContent = "En todo el año, "+nf(online[0].n)+" reservas de Portugal y "+nf(online[1].n)+" de otros países.";
       break;
     }
-    case 4:
+    case 7:
       final();
   }
-  dibujar(previo<2 && paso<2 && previo!==paso ? (previo===0 ? todas : online) : null);
+  dibujar(previo===3 && paso===4 ? todas : previo===4 && paso===3 ? online : null);
 }
 function dibujar(antes=null) {
   const caja=id("grafico"), w=caja.clientWidth, h=caja.clientHeight;
@@ -286,12 +342,42 @@ function dibujar(antes=null) {
   const svg=d3.select(caja).html("").append("svg").attr("viewBox",[0,0,w,h].join(" ")).attr("role","img");
   const filas=serie();
   svg.attr("aria-label",id("medida").textContent+". "+filas.map(d=>(d.mes?meses[d.mes-1]+" ":"")+
-    (d.hotel||"")+" "+d.pais+", "+pct(tasa(d))+", "+nf(cuenta(d))+" de "+nf(d.n)).join(". "));
+    (d.hotel||"")+" "+(d.seleccion||"")+" "+d.pais+", "+pct(tasa(d))+", "+nf(cuenta(d))+" de "+nf(d.n)).join(". "));
   const rotulo=(x,y,t,estilo,tam,ancla="start") => svg.append("text").attr("x",x).attr("y",y)
     .attr("class",estilo).attr("font-size",tam).attr("text-anchor",ancla).text(t);
   const linea=(x1,y1,x2,y2,c="#d1d9d4")=> svg.append("line").attr("x1",x1).attr("x2",x2)
     .attr("y1",y1).attr("y2",y2).attr("stroke",c);
-  if(paso===3) {
+  if(paso===1) {
+    // Barras con la misma escala para los dos hoteles. Se destaca el máximo mensual.
+    const maximo=d3.greatest(filas,tasa);
+    const movil=window.innerWidth<=780;
+    if(movil) {
+      const alto=h/12.6, inicio=2.2*f, ancho=w-inicio-f*9.3;
+      filas.forEach((d,i)=>{
+        const y=alto*(i+1), porcentaje=tasa(d);
+        rotulo(0,y+.28*f,meses[i].slice(0,3),"",.78*f);
+        svg.append("rect").attr("x",inicio).attr("y",y-alto*.27)
+          .attr("width",ancho*porcentaje/100).attr("height",alto*.54)
+          .attr("fill",d===maximo?"var(--pt)":"#79a69d");
+        rotulo(w-6.15*f,y+.28*f,pct(porcentaje),"valor pt",.82*f,"end").attr("font-weight",700);
+        rotulo(w,y+.28*f,nf(cuenta(d))+" de "+nf(d.n),"cantidad",.71*f,"end");
+      });
+      return;
+    }
+    const zona=w/12, base=h-3*f;
+    const escala=d3.scaleLinear().domain([0,75]).range([base,2.1*f]);
+    linea(0,base,w,base);
+    filas.forEach((d,i)=>{
+      const x=zona*(i+.5), y=escala(tasa(d)), fuerte=d===maximo;
+      svg.append("rect").attr("x",x-zona*.27).attr("y",y)
+         .attr("width",zona*.54).attr("height",base-y).attr("fill",fuerte?"var(--pt)":"#79a69d");
+      rotulo(x,y-.48*f,pct(tasa(d)),"valor pt",.92*f,"middle").attr("font-weight",fuerte?700:500);
+      rotulo(x,base+1.23*f,meses[i].slice(0,3),"",.89*f,"middle").attr("font-weight",fuerte?700:400);
+      rotulo(x,base+2.42*f,nf(cuenta(d))+" de "+nf(d.n),"cantidad",Math.min(f*.7,zona*.15),"middle");
+    });
+    return;
+  }
+  if(paso===6) {
     const ini=f*(window.innerWidth<=550?2.15:2.7), salto=(w-ini)/12;
     const pos=m=>ini+(m-.5)*salto;
     const y=d3.scaleLinear().domain([0,60]).range([h-10,1.3*f]);
@@ -316,7 +402,7 @@ function dibujar(antes=null) {
     elegirMes(mes);
     return;
   }
-  const doble=paso===4;
+  const doble=paso===2 || paso===7;
   const margen=doble && !pequeno ? f*5.6 : 0;
   const x=d3.scaleLinear().domain([0,100]).range([margen,w-1]);
   const alto=(h-1.6*f)/(doble?4:2);
@@ -329,7 +415,8 @@ function dibujar(antes=null) {
     const grupo=clase(d), v=tasa(d);
     if(doble && i%2===0 && !pequeno)
       rotulo(0,y+.61*alto,d.hotel,"",1.01*f).attr("font-weight",700);
-    const texto=(doble && pequeno?d.hotel+" · ":"")+d.pais;
+    const nombre=paso===2 ? (pequeno ? (i%2===0 ? "Reservas" : "Estancias") : d.seleccion) : d.pais;
+    const texto=(doble && pequeno?d.hotel+" · ":"")+nombre;
     const etiqueta=rotulo(margen,y-(doble?.4:.59)*f,texto,"",f*(pequeno?.89:doble?.93:1.03)).attr("font-weight","bold");
     rotulo(pequeno ? w-1 : margen+etiqueta.node().getComputedTextLength()+.8*f, y-(doble?.4:.59)*f,nf(cuenta(d))+" de "+nf(d.n),"cantidad",f*(pequeno?.8:.9),pequeno?"end":"start");
     svg.append("rect").attr("x",margen).attr("y",y).attr("height",espesor)
@@ -369,16 +456,23 @@ function abrir(metodo) {
     id("pasos").innerHTML=tabla(["Criterio","Excluidas","Quedan","De 2016"],
       datos.filtros.map(d=>[d.paso,nf(d.excluidas),nf(d.quedan),nf(d.en_2016)]));
   } else {
-    let texto="<p>"+id("ambito").textContent+(paso===4 ? " · "+segmento(filtro) : "")+"</p>";
-    if(paso===4 && unicas) texto+="<p>Prueba con una sola fila por combinación de los 32 campos.</p>";
-    const cols=["Hotel","Origen",paso===2?"Agencias online":"Canceladas","Reservas","Porcentaje"];
-    if(paso===3) cols[0]="Mes";
-    texto+=tabla(cols,serie().map(d=>[d.mes?meses[d.mes-1]:d.hotel||"Lisboa",d.pais,nf(cuenta(d)),nf(d.n),pct(tasa(d))]));
-    if (paso!==2) texto+="<p>Las reservas de clientes que no se presentaron cuentan solo en el total de su grupo.</p>";
-    if (paso===1) texto+="<p>La diferencia es de "+dec(tasa(online[1])-tasa(online[0]))+" puntos porcentuales antes de redondear las tasas.</p>";
-    if(paso===2) {
-      texto+="<h3>Detalle por segmento en Lisboa</h3><p>El peso indica cuántas reservas de cada origen corresponden al segmento. La tasa se calcula dentro de cada fila.</p>"+
-        tabla(["Segmento","Origen","Reservas","Peso","Canceladas","Tasa"],datos.segmentos.map(d=>[d.segmento,d.pais,nf(d.n),pct(d.peso),nf(d.canceladas),pct(tasa(d))]));
+    let texto="<p>"+id("ambito").textContent+(paso===7 ? " · "+segmento(filtro) : "")+"</p>";
+    if(paso===7 && unicas) texto+="<p>Prueba con una sola fila por combinación de los 32 campos.</p>";
+    if(paso===1) {
+      texto+=tabla(["Mes","Portugal","Reservas","Porcentaje"],serie().map(d=>[meses[d.mes-1],nf(cuenta(d)),nf(d.n),pct(tasa(d))]));
+    } else if(paso===2) {
+      texto+=tabla(["Hotel","Selección","Portugal","Total","Porcentaje"],serie().map(d=>[d.hotel,d.seleccion,nf(cuenta(d)),nf(d.n),pct(tasa(d))]));
+      texto+="<p>Las estancias completadas son parte de las reservas de cada hotel. No se suman las dos filas.</p>";
+    } else {
+      const cols=["Hotel","Origen",paso===5?"Agencias online":"Canceladas","Reservas","Porcentaje"];
+      if(paso===6) cols[0]="Mes";
+      texto+=tabla(cols,serie().map(d=>[d.mes?meses[d.mes-1]:d.hotel||"Lisboa",d.pais,nf(cuenta(d)),nf(d.n),pct(tasa(d))]));
+      if (paso!==5) texto+="<p>Las reservas de clientes que no se presentaron cuentan solo en el total de su grupo.</p>";
+      if (paso===4) texto+="<p>La diferencia es de "+dec(tasa(online[1])-tasa(online[0]))+" puntos porcentuales, calculada antes de redondear las tasas.</p>";
+      if(paso===5) {
+        texto+="<h3>Detalle por segmento en Lisboa</h3><p>El peso indica cuántas reservas de cada origen corresponden al segmento. La tasa se calcula dentro de cada fila.</p>"+
+          tabla(["Segmento","Origen","Reservas","Peso","Canceladas","Tasa"],datos.segmentos.map(d=>[d.segmento,d.pais,nf(d.n),pct(d.peso),nf(d.canceladas),pct(tasa(d))]));
+      }
     }
     id("contenido").innerHTML=texto;
   }
@@ -391,25 +485,26 @@ id("verCifras").onclick=()=>abrir(false);
 id("panel").onclick=e=>{if(e.target===id("panel")) id("panel").close()};
 d3.select("#capitulos").selectAll("button").data(pasos).join("button")
   .html((d,i)=>'<span class="num">'+(i+1)+'</span><span class="nombre">'+d+'</span><span class="breve">'+breves[i]+'</span>')
-  .attr("aria-label",(d,i)=>(i+1)+". "+d).on("click",(_,d)=>mostrar(pasos.indexOf(d)));
+  .attr("aria-label",(d,i)=>(i+1)+". "+d).on("click",(_,d)=>mostrar(pasos.indexOf(d)+1));
+document.querySelectorAll("[data-hotel]").forEach(b=>b.onclick=()=>{hotel=b.dataset.hotel;temporada();dibujar()});
 id("unicas").addEventListener("change",e=>{unicas=e.target.checked;final();dibujar()});
 document.querySelectorAll("[data-filtro]").forEach(b=>b.onclick=()=>{filtro=b.dataset.filtro; final();dibujar()});
 window.addEventListener("keydown",e=>{
   if(id("panel").open || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-  if(e.key==="ArrowRight" && paso<4) mostrar(paso+1);
-  else if(e.key==="ArrowLeft" && paso>0) mostrar(paso-1);
-  else if(e.key==="Home") mostrar(0);
-  else if(e.key==="End") mostrar(4);
-  else if(/^[1-5]$/.test(e.key)) mostrar(+e.key-1);
-  else if(paso===3 && e.key==="ArrowUp") elegirMes(Math.min(12,mes+1));
-  else if(paso===3 && e.key==="ArrowDown") elegirMes(Math.max(1,mes-1));
-  else if(paso===4 && e.key.toLowerCase()==="t") id("todo").click();
-  else if(paso===4 && e.key.toLowerCase()==="a") id("online").click();
-  else if(paso===4 && e.key.toLowerCase()==="r") id("unicas").click();
+  if(e.key==="ArrowRight" && paso<pasos.length) mostrar(paso+1);
+  else if(e.key==="ArrowLeft" && paso>1) mostrar(paso-1);
+  else if(e.key==="Home") mostrar(1);
+  else if(e.key==="End") mostrar(pasos.length);
+  else if(/^[1-7]$/.test(e.key)) mostrar(+e.key);
+  else if(paso===6 && e.key==="ArrowUp") elegirMes(Math.min(12,mes+1));
+  else if(paso===6 && e.key==="ArrowDown") elegirMes(Math.max(1,mes-1));
+  else if(paso===7 && e.key.toLowerCase()==="t") id("todo").click();
+  else if(paso===7 && e.key.toLowerCase()==="a") id("online").click();
+  else if(paso===7 && e.key.toLowerCase()==="r") id("unicas").click();
   else return;
   e.preventDefault();
 });
-mostrar(0);
+mostrar(1);
 let ancho=0, alto=0;
 new ResizeObserver(([e])=>{
   const {width,height}=e.contentRect;
